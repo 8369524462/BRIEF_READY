@@ -1,0 +1,517 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile and workspace preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth user UID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Display name of the user."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200,
+          "description": "Verified user email address."
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Profile avatar URL."
+        },
+        "roleTitle": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "User role such as Freelancer, Team Lead, or Developer."
+        },
+        "defaultLanguage": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Preferred analysis output language."
+        },
+        "defaultProjectType": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Default project template type."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Account creation server timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp."
+        }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Analyzed client request, structured requirements, gap detection, risks, and editable project brief.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique project document ID."
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the project owner."
+        },
+        "ownerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Display name of the project owner."
+        },
+        "memberUids": {
+          "type": "array",
+          "description": "Bounded list of collaborator UIDs (max 10)."
+        },
+        "pendingInviteEmails": {
+          "type": "array",
+          "description": "Bounded list of pending collaborator emails in lowercase (max 10)."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140,
+          "description": "Project title."
+        },
+        "projectType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Project category or template type."
+        },
+        "language": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Output language for brief and questions."
+        },
+        "clientRequest": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000,
+          "description": "Raw client message or project description."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "in_review", "clarified", "approved"],
+          "description": "Current clarity lifecycle status."
+        },
+        "overview": {
+          "type": "string",
+          "maxLength": 5000,
+          "description": "Editable executive project overview."
+        },
+        "objectives": {
+          "type": "array",
+          "description": "Project objectives list (max 20)."
+        },
+        "confirmedRequirements": {
+          "type": "array",
+          "description": "Verified requirements with exact evidence quotes (max 50)."
+        },
+        "unclearRequirements": {
+          "type": "array",
+          "description": "Ambiguous statements needing clarification (max 50)."
+        },
+        "missingDetails": {
+          "type": "array",
+          "description": "Absent critical details flagged as TBC (max 50)."
+        },
+        "deliverables": {
+          "type": "array",
+          "description": "Interactive deliverables checklist (max 50)."
+        },
+        "clarificationQuestions": {
+          "type": "array",
+          "description": "Priority-ordered questions for the client (max 50)."
+        },
+        "riskAnalysis": {
+          "type": "array",
+          "description": "Advanced AI risk items and mitigations (max 30)."
+        },
+        "tbcItems": {
+          "type": "array",
+          "description": "Explicit unresolved To-Be-Confirmed items (max 30)."
+        },
+        "timelineEstimate": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Timeline and milestone summary."
+        },
+        "responsibilities": {
+          "type": "object",
+          "description": "Client responsibilities, team responsibilities, and acceptance criteria."
+        },
+        "version": {
+          "type": "integer",
+          "description": "Current project brief revision number."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last modification server timestamp."
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "ownerName",
+        "memberUids",
+        "pendingInviteEmails",
+        "name",
+        "projectType",
+        "language",
+        "clientRequest",
+        "status",
+        "overview",
+        "objectives",
+        "confirmedRequirements",
+        "unclearRequirements",
+        "missingDetails",
+        "deliverables",
+        "clarificationQuestions",
+        "riskAnalysis",
+        "tbcItems",
+        "timelineEstimate",
+        "responsibilities",
+        "version",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProjectMember": {
+      "title": "ProjectMember",
+      "description": "Team member record inside a shared project.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Member user UID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Member display name."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["owner", "editor", "reviewer"],
+          "description": "Member role inside this project."
+        },
+        "joinedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when member joined."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last role update timestamp."
+        }
+      },
+      "required": ["uid", "displayName", "role", "joinedAt", "updatedAt"]
+    },
+    "ProjectRevision": {
+      "title": "ProjectRevision",
+      "description": "Smart Requirement Change Tracker comparison snapshot.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Revision document ID."
+        },
+        "projectId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent project ID."
+        },
+        "version": {
+          "type": "integer",
+          "description": "Revision version number."
+        },
+        "authorId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of member who ran comparison."
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Name of member who ran comparison."
+        },
+        "previousRequest": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000,
+          "description": "Baseline client request text."
+        },
+        "updatedRequest": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000,
+          "description": "Updated client request text."
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Summary of detected changes."
+        },
+        "addedItems": {
+          "type": "array",
+          "description": "Newly added requirements (max 40)."
+        },
+        "changedItems": {
+          "type": "array",
+          "description": "Modified requirements (max 40)."
+        },
+        "removedItems": {
+          "type": "array",
+          "description": "Removed requirements (max 40)."
+        },
+        "scopeImpact": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Assessment of scope creep and delivery impact."
+        },
+        "riskLevel": {
+          "type": "string",
+          "enum": ["Low", "Medium", "High", "Critical"],
+          "description": "Scope change risk level."
+        },
+        "applied": {
+          "type": "boolean",
+          "description": "Whether the revision was applied to the brief."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp."
+        }
+      },
+      "required": [
+        "id",
+        "projectId",
+        "version",
+        "authorId",
+        "authorName",
+        "previousRequest",
+        "updatedRequest",
+        "summary",
+        "addedItems",
+        "changedItems",
+        "removedItems",
+        "scopeImpact",
+        "riskLevel",
+        "applied",
+        "createdAt"
+      ]
+    },
+    "ProjectComment": {
+      "title": "ProjectComment",
+      "description": "Team collaboration note or clarification comment on a project.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Comment document ID."
+        },
+        "projectId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent project ID."
+        },
+        "authorId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of comment author."
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Display name of comment author."
+        },
+        "section": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Target brief section."
+        },
+        "targetLabel": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Specific requirement or gap title."
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "Comment text."
+        },
+        "resolved": {
+          "type": "boolean",
+          "description": "Whether the discussion thread is resolved."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp."
+        }
+      },
+      "required": [
+        "id",
+        "projectId",
+        "authorId",
+        "authorName",
+        "section",
+        "targetLabel",
+        "body",
+        "resolved",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProjectInvite": {
+      "title": "ProjectInvite",
+      "description": "Collaboration invitation sent by project owner to a teammate email.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Invite document ID."
+        },
+        "projectId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Target project ID."
+        },
+        "projectName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140,
+          "description": "Target project name."
+        },
+        "invitedByUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of inviting owner."
+        },
+        "invitedByName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Display name of inviting owner."
+        },
+        "inviteeEmail": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200,
+          "description": "Lowercase email address of invited teammate."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["editor", "reviewer"],
+          "description": "Assigned role upon acceptance."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "accepted", "declined"],
+          "description": "Invitation status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp."
+        }
+      },
+      "required": [
+        "id",
+        "projectId",
+        "projectName",
+        "invitedByUid",
+        "invitedByName",
+        "inviteeEmail",
+        "role",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles and workspace settings keyed by Auth UID."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Analyzed projects, structured requirements, risks, and editable project briefs."
+    },
+    "/projects/{projectId}/members/{memberUid}": {
+      "schema": { "$ref": "#/entities/ProjectMember" },
+      "description": "Collaborator membership and roles for each project."
+    },
+    "/projects/{projectId}/revisions/{revisionId}": {
+      "schema": { "$ref": "#/entities/ProjectRevision" },
+      "description": "Smart Requirement Change Tracker revision diffs."
+    },
+    "/projects/{projectId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/ProjectComment" },
+      "description": "Team collaboration comments and clarification threads."
+    },
+    "/invites/{inviteId}": {
+      "schema": { "$ref": "#/entities/ProjectInvite" },
+      "description": "Pending and accepted team collaboration invitations."
+    }
+  }
+}
